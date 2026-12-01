@@ -289,7 +289,10 @@ class CustomPage extends ContentActiveRecord implements ViewableInterface, Edita
             }
 
             if ($target->isAllowedField('url')) {
-                $rules[] = [['url'], 'string'];
+                $rules[] = [['url'], 'string', 'max' => 45];
+                // A numeric URL shortcut is resolved as page ID, see PageUrlRule::parseRequest()
+                $rules[] = [['url'], 'match', 'pattern' => '/^\d+$/', 'not' => true, 'message' => Yii::t('CustomPagesModule.model', 'The URL shortcut must not consist of digits only.')];
+                $rules[] = [['url'], 'unique'];
             }
 
             if ($target->isAllowedField('hide_menu')

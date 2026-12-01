@@ -35,7 +35,8 @@ class DuplicatorService
         $this->targetPage->settingService->copyAll($this->sourcePage);
 
         foreach ($this->sourcePage->attributes as $attrKey => $attrValue) {
-            if ($attrKey !== 'id') {
+            // URL shortcut must be unique, it is generated in afterDuplicate()
+            if (!in_array($attrKey, ['id', 'url'])) {
                 $this->targetPage->$attrKey = $attrValue;
             }
         }
@@ -56,9 +57,10 @@ class DuplicatorService
      */
     public function afterDuplicate(): void
     {
-        if (!empty($this->targetPage->url) && $this->targetPage->url === $this->sourcePage->url) {
+        if (!empty($this->sourcePage->url)) {
             // Make URL unique
-            $this->targetPage->updateAttributes(['url' => $this->targetPage->url . '-' . $this->targetPage->id]);
+            $suffix = '-' . $this->targetPage->id;
+            $this->targetPage->updateAttributes(['url' => mb_substr($this->sourcePage->url, 0, 45 - mb_strlen($suffix)) . $suffix]);
         }
 
         $this->duplicateAttachments();

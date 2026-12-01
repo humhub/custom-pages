@@ -66,13 +66,12 @@ class PageUrlRule extends Component implements UrlRuleInterface
         if (str_starts_with((string) $pathInfo, 'p/')) {
             $parts = explode('/', (string) $pathInfo, 3);
             if (isset($parts[1])) {
-                $page = CustomPage::find()
-                    ->andWhere([
-                        'OR',
-                        [CustomPage::tableName() . '.id' => $parts[1]],
-                        [CustomPage::tableName() . '.url' => $parts[1]],
-                    ])
-                    ->one();
+                $condition = [CustomPage::tableName() . '.url' => $parts[1]];
+                if (ctype_digit($parts[1])) {
+                    // Search by ID only for numeric values, because MySQL casts e.g. '1abc' to 1
+                    $condition = ['OR', [CustomPage::tableName() . '.id' => $parts[1]], $condition];
+                }
+                $page = CustomPage::find()->andWhere($condition)->one();
                 if ($page !== null) {
                     if (!isset($parts[2]) || $parts[2] == "") {
                         $parts[2] = $this->defaultRoutes[0];

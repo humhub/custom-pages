@@ -1,6 +1,11 @@
 Changelog
 =========
 
+1.13.9 (Unreleased)
+-------------------
+- Fix: Prevent saving a page URL shortcut that is already used by another page or consists of digits only
+- Fix: Don't resolve a page URL like `/p/1abc` to the page with ID 1
+
 1.13.8 (October 28, 2026)
 -------------------------
 - Fix #544: Skip the Homepage setting migration if the column `custom_pages_page.old_id` does not exist

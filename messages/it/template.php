@@ -27,7 +27,7 @@ return [
   'Content' => 'Contenuto',
   'Content ID can be found in a permalink.' => '',
   'Copied' => '',
-  'Copy' => '',
+  'Copy' => 'Copia',
   'Copying {type}' => '',
   'Creating new Template' => '',
   'Custom page supports only single template instance for importing!.' => '',

@@ -86,7 +86,7 @@ return [
   'Please choose one of the following content types. The content type defines how your content is embedded to your site.' => 'Por favor escolhe um dos seguintes tipos de conteúdo. O tipo de conteúdo define como o teu conteúdo é incorporado no teu sítio.',
   'Please keep in mind that php based pages are vulnerable to security issues, especially when handling user input. For more information, please have a look at <a href="{url}">Yii\'s Security best practices</a>.' => 'Por favor lembra-te que páginas baseadas em PHP são vulneráveis a questões de segurança, especialmente quando lidam com dados intorduzidos por utentes. Para mais informação, por favor consulta as <a href="{url}">boas práticas de segurança em Yii</a>.',
   'Public' => 'Público',
-  'Reset' => 'Recomeçar',
+  'Reset' => 'Repor',
   'Reset the content to default value' => '',
   'Resources' => '',
   'Restrict to following comma separated content IDs' => '',

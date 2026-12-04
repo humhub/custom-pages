@@ -126,7 +126,7 @@ return [
   'Users from the selected group' => '',
   'Users where the user is friend of' => '',
   'Version {version} is required for importing JSON file.' => '',
-  'View' => 'Podgląd',
+  'View' => 'Zobacz',
   'Viewing: {templateName}' => '',
   'When no user is selected, the current logged in user will be used.' => '',
   'Width' => 'Szerokość',

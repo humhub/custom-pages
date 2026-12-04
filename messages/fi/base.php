@@ -125,7 +125,7 @@ return [
   'Upload image' => 'Lataa kuva',
   'Usage' => '',
   'User Account Menu (Settings)' => 'Käyttäjätilien valikko (Asetukset)',
-  'View' => 'Näkymä',
+  'View' => 'Näytä',
   'Visibility' => 'Näkyvyys',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => 'Asettaa tietyn URL-osoitteen tulos iframe-elementtinä.',

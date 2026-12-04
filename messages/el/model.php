@@ -18,7 +18,7 @@ return [
     'The given element name is already in use for this template.' => 'Το δοσμένο όνομα στοιχείου χρησιμοποιείται ήδη για αυτό το πρότυπο.',
     'The given view file path does not exist.' => 'Η δοσμένη διαδρομή προβολής αρχείου δεν υπάρχει.',
     'Url shortcut' => 'συντόμευση Url',
-    'View' => 'Θέα',
+    'View' => 'Προβολή',
     'Visibility' => 'Ορατότητα',
     'page' => 'Σελίδα',
     'snippet' => 'απόσπασμα',

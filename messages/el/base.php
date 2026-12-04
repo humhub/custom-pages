@@ -125,7 +125,7 @@ return [
   'Upload image' => 'Μεταφόρτωση εικόνας',
   'Usage' => '',
   'User Account Menu (Settings)' => 'Μενού λογαριασμού χρήστη (Ρυθμίσεις)',
-  'View' => 'Θέα',
+  'View' => 'Προβολή',
   'Visibility' => 'Ορατότητα',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => 'Θα ενσωματώσει το αποτέλεσμα μιας δοσμένη url ως στοιχείο iframe.',

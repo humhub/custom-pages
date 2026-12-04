@@ -87,7 +87,7 @@ return [
   'Select spaces' => '',
   'Select user' => '',
   'Select users' => '',
-  'Show less' => 'Show less',
+  'Show less' => 'Vis mindre',
   'Show more' => 'Vis mere',
   'Source' => 'Kilde',
   'Space' => 'Rum',

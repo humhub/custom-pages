@@ -125,7 +125,7 @@ return [
   'Upload image' => 'Afbeelding uploaden',
   'Usage' => 'Gebruik',
   'User Account Menu (Settings)' => 'Gebruikersaccountmenu (Instellingen)',
-  'View' => 'Weergave',
+  'View' => 'Bekijken',
   'Visibility' => 'Zichtbaarheid',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => 'Het resultaat van een opgegeven URL insluiten als een iframe-element.',

@@ -125,7 +125,7 @@ return [
   'Upload image' => 'Wgraj obrazek',
   'Usage' => 'Użycie',
   'User Account Menu (Settings)' => 'Konto użytkownika (Ustawienia)',
-  'View' => 'Podgląd',
+  'View' => 'Zobacz',
   'Visibility' => 'Widzialność',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => 'Dołączy wynik podanego adresu jako element iframe.',

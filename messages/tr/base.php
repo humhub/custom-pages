@@ -125,7 +125,7 @@ return [
   'Upload image' => '',
   'Usage' => '',
   'User Account Menu (Settings)' => 'Kullanıcı Hesap Menüsü (Ayarlar)',
-  'View' => 'Görünüm',
+  'View' => 'Görüntüle',
   'Visibility' => 'Görünüm',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => '',

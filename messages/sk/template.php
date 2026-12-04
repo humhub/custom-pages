@@ -87,7 +87,7 @@ return [
   'Select spaces' => '',
   'Select user' => '',
   'Select users' => '',
-  'Show less' => 'Zobraziť menejText sa nepodarilo skopírovať do schránky',
+  'Show less' => 'Zobraziť menej',
   'Show more' => 'Zobraziť viac',
   'Source' => 'Zdroj',
   'Space' => 'Priestor',

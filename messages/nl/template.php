@@ -126,7 +126,7 @@ return [
   'Users from the selected group' => 'Gebruikers uit de geselecteerde groep',
   'Users where the user is friend of' => 'Gebruikers waarbij de gebruiker een vriend is van',
   'Version {version} is required for importing JSON file.' => 'Versie {version} is vereist voor het importeren van een JSON-bestand.',
-  'View' => 'Weergave',
+  'View' => 'Bekijken',
   'Viewing: {templateName}' => '',
   'When no user is selected, the current logged in user will be used.' => 'Als er geen gebruiker is geselecteerd, wordt de op dat moment aangemelde gebruiker gebruikt.',
   'Width' => 'Breedte',

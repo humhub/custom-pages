@@ -125,7 +125,7 @@ return [
   'Upload image' => 'アップロードイメージ',
   'Usage' => '使用場所',
   'User Account Menu (Settings)' => 'ユーザー アカウント メニュー (設定)',
-  'View' => 'ビュー',
+  'View' => '表示',
   'Visibility' => '可視性',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => '指定された URL の結果を iframe 要素として埋め込みます。',

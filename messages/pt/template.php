@@ -77,7 +77,7 @@ return [
   'Placeholder' => '',
   'RSS feed URL' => '',
   'Replace existing children' => '',
-  'Reset' => 'Recomeçar',
+  'Reset' => 'Repor',
   'Rss' => '',
   'Search' => 'Pesquisar',
   'Search by template ID or name' => '',

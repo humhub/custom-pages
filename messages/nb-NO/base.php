@@ -125,7 +125,7 @@ return [
   'Upload image' => 'Last opp bilde',
   'Usage' => '',
   'User Account Menu (Settings)' => 'Brukerkonto meny (Innstillinger)',
-  'View' => 'Visning',
+  'View' => 'Vis',
   'Visibility' => 'Synlighet',
   'Where should it be shown?' => '',
   'Will embed the result of a given url as an iframe element.' => 'Vil embedde (innbake) resultatet av en gitt url som et iframe element.',

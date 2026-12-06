@@ -43,7 +43,7 @@ class TemplateTable extends DataTable
     {
         return [
             new ColumnDefinition('name', ColumnDefinition::TYPE_MAIN, Yii::t('CustomPagesModule.template', 'Name'), sort: 'name', sortOrder: 100),
-            new ColumnDefinition('type', ColumnDefinition::TYPE_CHIP, Yii::t('CustomPagesModule.template', 'Type'), priority: 1, sort: 'type', filter: 'type', sortOrder: 200),
+            new ColumnDefinition('type', ColumnDefinition::TYPE_BADGE, Yii::t('CustomPagesModule.template', 'Type'), priority: 1, sort: 'type', filter: 'type', sortOrder: 200),
             new ColumnDefinition('usage', ColumnDefinition::TYPE_NUMBER, Yii::t('CustomPagesModule.template', 'Usage'), priority: 2, sortOrder: 300, narrow: true),
             new ColumnDefinition('id', ColumnDefinition::TYPE_NUMBER, 'ID', priority: 3, sortOrder: 400, visible: false, narrow: true),
         ];

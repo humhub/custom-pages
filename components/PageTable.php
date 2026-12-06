@@ -59,8 +59,8 @@ class PageTable extends DataTable
     {
         return [
             new ColumnDefinition('title', ColumnDefinition::TYPE_MAIN, Yii::t('CustomPagesModule.base', 'Title'), sort: 'title', sortOrder: 100),
-            new ColumnDefinition('target', ColumnDefinition::TYPE_CHIP, Yii::t('CustomPagesModule.base', 'Target'), priority: 2, filter: 'target', sortOrder: 200),
-            new ColumnDefinition('type', ColumnDefinition::TYPE_CHIP, Yii::t('CustomPagesModule.base', 'Type'), priority: 3, filter: 'type', sortOrder: 300),
+            new ColumnDefinition('target', ColumnDefinition::TYPE_BADGE, Yii::t('CustomPagesModule.base', 'Target'), priority: 2, filter: 'target', sortOrder: 200),
+            new ColumnDefinition('type', ColumnDefinition::TYPE_BADGE, Yii::t('CustomPagesModule.base', 'Type'), priority: 3, filter: 'type', sortOrder: 300),
             new ColumnDefinition('sortOrder', ColumnDefinition::TYPE_NUMBER, Yii::t('CustomPagesModule.base', 'Sort Order'), priority: 1, sort: 'sortOrder', sortOrder: 400, narrow: true),
         ];
     }

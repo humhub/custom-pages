@@ -8,6 +8,7 @@ use humhub\modules\custom_pages\modules\template\elements\BaseElementContent;
 use humhub\modules\custom_pages\modules\template\elements\ContainerElement;
 use humhub\modules\custom_pages\modules\template\models\Template;
 use humhub\modules\custom_pages\modules\template\models\TemplateInstance;
+use humhub\modules\custom_pages\modules\template\services\TemplateImportService;
 use humhub\modules\custom_pages\modules\template\services\TemplateInstanceExportService;
 use humhub\modules\custom_pages\modules\template\services\TemplateInstanceImportService;
 use humhub\modules\custom_pages\types\TemplateType;
@@ -16,6 +17,14 @@ use tests\codeception\_support\HumHubDbTestCase;
 class TemplateInstanceImportTest extends HumHubDbTestCase
 {
     private ?TemplateInstance $instance = null;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The fixtures replace the templates: bring back the default ones the module installs
+        TemplateImportService::instance()->importDefaultTemplates();
+    }
 
     private function getService(): TemplateInstanceImportService
     {

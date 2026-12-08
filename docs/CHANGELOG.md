@@ -3,6 +3,7 @@ Changelog
 
 1.14.0 (Unreleased)
 -------------------
+- Fix: Unit tests import the default templates after their fixtures, since the core no longer enables the module before each test (humhub/humhub#8850)
 - Enh: The data tables use the column type `badge` of the core (was `chip`, humhub/humhub#8880)
 - Enh: The file fields show their upload progress in the file rows of the core 1.20 instead of a separate bar; the image element keeps a preview and bar of its own (humhub/humhub#8793)
 - Enh: Cards instead of Bootstrap 3 panels, the snippets as `SidebarCard`, sizes in rem and the text styles of the core 1.20 (humhub/humhub#8777)

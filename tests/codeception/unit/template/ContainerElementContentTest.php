@@ -7,6 +7,7 @@ use humhub\modules\custom_pages\modules\template\elements\ContainerElement;
 use humhub\modules\custom_pages\modules\template\elements\ContainerItem;
 use humhub\modules\custom_pages\modules\template\elements\HtmlElement;
 use humhub\modules\custom_pages\modules\template\models\TemplateElement;
+use humhub\modules\custom_pages\modules\template\services\TemplateImportService;
 use tests\codeception\_support\HumHubDbTestCase;
 use humhub\modules\custom_pages\modules\template\models\TemplateInstance;
 use humhub\modules\custom_pages\modules\template\models\Template;
@@ -14,6 +15,14 @@ use humhub\modules\custom_pages\models\CustomPage;
 
 class ContainerElementContentTest extends HumHubDbTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The fixtures replace the templates: bring back the default ones the module installs
+        TemplateImportService::instance()->importDefaultTemplates();
+    }
+
     public function testDeleteContainerItem()
     {
         ContainerItem::findOne(['id' => 2])->delete();

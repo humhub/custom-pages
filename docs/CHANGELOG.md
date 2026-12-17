@@ -18,6 +18,10 @@ Changelog
 - Enh: Deprecated `ui`/`stream` classes and Font Awesome icons replaced by the 1.20 ones and Tabler icons
 - Fix: The Activity element of templates renders its entry itself, `RenderService::getWeb()` is removed in the core 1.20
 
+1.13.9 (December 17, 2026)
+--------------------------
+- Fix: The Activities template element lists only activities the current user may see
+
 1.13.8 (October 28, 2026)
 -------------------------
 - Fix #544: Skip the Homepage setting migration if the column `custom_pages_page.old_id` does not exist

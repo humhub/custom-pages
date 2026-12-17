@@ -9,6 +9,7 @@
 namespace humhub\modules\custom_pages\modules\template\elements;
 
 use humhub\modules\activity\models\Activity;
+use humhub\modules\content\components\ContentContainerActiveRecord;
 use humhub\modules\content\models\ContentContainer;
 use humhub\modules\space\models\Space;
 use humhub\modules\space\widgets\SpacePickerField;
@@ -80,6 +81,50 @@ class ActivitiesElement extends BaseRecordsElement
             'spaceSelection' => Yii::t('CustomPagesModule.base', 'Determine which Spaces should be taken into account.'),
             'space' => Yii::t('CustomPagesModule.base', 'Leave empty to list all records related to the current user.'),
         ]);
+    }
+
+    /**
+     * How many activities are checked at most for the current user, see getItems()
+     */
+    public const MAX_CHECKED_ACTIVITIES = 500;
+
+    /**
+     * @inheritdoc
+     */
+    public function getItems(): iterable
+    {
+        if ($this->records === null) {
+            $this->records = [];
+
+            // The activities of all Spaces and profiles are listed together, so the access is checked per activity
+            foreach ($this->getQuery()->limit(self::MAX_CHECKED_ACTIVITIES)->each(100) as $activity) {
+                if (!$this->canViewActivity($activity)) {
+                    continue;
+                }
+
+                $this->records[] = $activity;
+                if ($this->limit && count($this->records) >= $this->limit) {
+                    break;
+                }
+            }
+        }
+
+        yield from $this->records;
+    }
+
+    private function canViewActivity(Activity $activity): bool
+    {
+        if ($activity->content !== null) {
+            return $activity->content->canView();
+        }
+
+        // An activity without content, e.g. a new member of a Space, is shown only to who may see the private
+        // content of its Space or profile, as in the activity stream (ActiveQueryActivity::subscribedContentContainers())
+        $container = $activity->contentContainer?->polymorphicRelation;
+
+        return $container instanceof ContentContainerActiveRecord
+            && !Yii::$app->user->isGuest
+            && $container->canAccessPrivateContent(Yii::$app->user->getIdentity());
     }
 
     /**

@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.13.9 (Unreleased)
+-------------------
+- Fix: The Activities template element lists only activities the current user may see
+
 1.13.8 (October 28, 2026)
 -------------------------
 - Fix #544: Skip the Homepage setting migration if the column `custom_pages_page.old_id` does not exist

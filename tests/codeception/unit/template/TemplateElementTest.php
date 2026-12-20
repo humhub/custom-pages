@@ -2,7 +2,6 @@
 
 namespace tests\codeception\unit\modules\custom_page\template;
 
-use Codeception\Specify;
 use humhub\modules\custom_pages\modules\template\elements\HtmlElement;
 use humhub\modules\custom_pages\modules\template\models\Template;
 use humhub\modules\custom_pages\modules\template\models\TemplateInstance;
@@ -12,8 +11,6 @@ use tests\codeception\_support\HumHubDbTestCase;
 
 class TemplateElementTest extends HumHubDbTestCase
 {
-    use Specify;
-
     public $template;
     public $owner;
     public $element;

@@ -9,10 +9,8 @@
 namespace humhub\modules\custom_pages\modules\template\helpers;
 
 use humhub\modules\admin\permissions\ManageModules;
-use humhub\modules\content\helpers\ContentContainerHelper;
 use humhub\modules\custom_pages\models\CustomPage;
 use humhub\modules\custom_pages\permissions\ManagePages;
-use humhub\modules\space\models\Space;
 use Yii;
 
 class PagePermissionHelper
@@ -21,22 +19,21 @@ class PagePermissionHelper
     {
         static $canEdit = [];
 
-        $pageId = $page?->id ?? 0;
+        $key = Yii::$app->user->id . ':' . ($page?->id ?? 0);
 
-        if (!array_key_exists($pageId, $canEdit)) {
+        if (!array_key_exists($key, $canEdit)) {
             if (Yii::$app->user->isGuest) {
-                $canEdit[$pageId] = false;
-            } elseif ($space = ContentContainerHelper::getCurrent(Space::class)) {
-                $canEdit[$pageId] = $space->isAdmin() || $page?->canEdit() || $page?->isEditor();
+                $canEdit[$key] = false;
             } else {
-                $canEdit[$pageId] = Yii::$app->user->isAdmin()
+                // The page checks the admins of its own Space, the Space of the current request must not matter here
+                $canEdit[$key] = Yii::$app->user->isAdmin()
                     || Yii::$app->user->can([ManageModules::class, ManagePages::class])
                     || $page?->canEdit()
                     || $page?->isEditor();
             }
         }
 
-        return $canEdit[$pageId];
+        return $canEdit[$key];
     }
 
     public static function canTemplate(): bool

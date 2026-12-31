@@ -239,7 +239,7 @@ class ContainerContentController extends ContentContainerController
         $itemId = Yii::$app->request->post('itemId');
         $elementContentId = Yii::$app->request->post('elementContentId');
 
-        $item = ContainerItem::findOne(['id' => $itemId]);
+        $item = ContainerItem::findOne(['id' => $itemId, 'element_content_id' => $elementContentId]);
         if (!$item) {
             throw new NotFoundHttpException('Item is not found!');
         }

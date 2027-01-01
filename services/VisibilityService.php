@@ -227,8 +227,8 @@ class VisibilityService
             }
 
             if (!$this->page->isGlobal()) {
-                // This Space Page is allowed for the user's language
-                return true;
+                // This Space Page is allowed for the user's language, check the access to the Space
+                return $this->page->content->canView($user);
             }
 
             // Check only Global Page for restriction by the user's group

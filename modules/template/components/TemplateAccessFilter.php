@@ -56,13 +56,16 @@ class TemplateAccessFilter extends ActionFilter
 
         if ($action->controller instanceof ContainerContentController) {
             return match ($action->id) {
-                'create-container',
-                'add-item' => TemplateInstance::findOne(['id' => Yii::$app->request->get('templateInstanceId')]),
-                'edit-add-item',
+                'create-container' => TemplateInstance::findOne(['id' => Yii::$app->request->get('templateInstanceId')]),
+                // Without own content yet, these actions are run by "create-container" for the given template instance
+                'add-item',
+                'edit-add-item' => ContainerElement::findOne(['id' => Yii::$app->request->get('elementContentId')])?->templateInstance
+                    ?? TemplateInstance::findOne(['id' => Yii::$app->request->get('templateInstanceId')]),
                 'move-item' => ContainerElement::findOne(['id' => Yii::$app->request->get('elementContentId')])?->templateInstance,
                 'delete-item' => ContainerElement::findOne(['id' => Yii::$app->request->post('elementContentId')])?->templateInstance,
                 'export-instance',
-                'import-instance' => TemplateInstance::findOne(['id' => Yii::$app->request->get('id')]),
+                'import-instance',
+                'structure' => TemplateInstance::findOne(['id' => Yii::$app->request->get('id')]),
                 default => null,
             };
         }

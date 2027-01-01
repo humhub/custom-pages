@@ -78,7 +78,7 @@ class TemplateInstanceDuplicatorService
             $newFile = DuplicatorService::duplicateFile($sourceFile, $target);
             if ($newFile && is_array($target->dyn_attributes) && $target->dyn_attributes !== []) {
                 foreach ($target->dyn_attributes as $attrKey => $attrValue) {
-                    $target->$attrKey = str_replace($sourceFile->guid, $newFile->guid, $attrValue);
+                    $target->{$attrKey} = str_replace($sourceFile->guid, $newFile->guid, $attrValue);
                 }
                 $target->save();
             }

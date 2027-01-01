@@ -36,13 +36,13 @@ class DuplicatorService
 
         foreach ($this->sourcePage->attributes as $attrKey => $attrValue) {
             if ($attrKey !== 'id') {
-                $this->targetPage->$attrKey = $attrValue;
+                $this->targetPage->{$attrKey} = $attrValue;
             }
         }
 
         foreach ($this->sourcePage->content->attributes as $attrKey => $attrValue) {
             if (!in_array($attrKey, ['id', 'guid', 'object_model', 'object_id', 'created_at', 'created_by', 'updated_at', 'updated_by'])) {
-                $this->targetPage->content->$attrKey = $attrValue;
+                $this->targetPage->content->{$attrKey} = $attrValue;
             }
         }
 
@@ -86,7 +86,7 @@ class DuplicatorService
         $newFile = new FileContent();
         foreach ($sourceFile->attributes() as $attr) {
             if (!in_array($attr, ['id', 'guid', 'object_id', 'content_id', 'metadata', 'size', 'created_at', 'created_by', 'updated_at', 'updated_by', 'hash_sha1'])) {
-                $newFile->$attr = $sourceFile->$attr;
+                $newFile->{$attr} = $sourceFile->{$attr};
             }
         }
 

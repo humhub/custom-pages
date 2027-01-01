@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.13.11 (Unreleased)
+--------------------
+- Enh: Automated code refactoring for HumHub 1.19 using Rector
+
 1.13.10 (January 1, 2027)
 -------------------------
 - Fix: Space admins could edit Template pages outside their Space (GHSA-9mmm-qhjq-p5v4)

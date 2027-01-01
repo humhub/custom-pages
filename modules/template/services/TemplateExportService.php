@@ -75,7 +75,7 @@ class TemplateExportService
             if ($file->store->has()) {
                 foreach ($file->attributes() as $attribute) {
                     if ($attribute !== 'id' && $attribute !== 'metadata') {
-                        $files[$f][$attribute] = $file->$attribute;
+                        $files[$f][$attribute] = $file->{$attribute};
                     }
                 }
                 $files[$f]['base64Content'] = base64_encode($file->store->getContent());

@@ -62,7 +62,7 @@ abstract class BaseImportService
                     $file->newFileContent = base64_decode((string) $value);
                 }
                 if (!in_array($attribute, $skipAttributes) && $file->hasAttribute($attribute)) {
-                    $file->$attribute = $value;
+                    $file->{$attribute} = $value;
                 }
             }
 
@@ -75,7 +75,7 @@ abstract class BaseImportService
 
             foreach ($record->dyn_attributes as $attribute => $value) {
                 if ($value === $fileData['guid']) {
-                    $record->$attribute = $newGuid;
+                    $record->{$attribute} = $newGuid;
                     $updateRecord = true;
                 }
             }

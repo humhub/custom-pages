@@ -44,7 +44,7 @@ class UserElementVariable extends BaseContentContainerElementVariable
      */
     public function getProfile(string $field): string
     {
-        return $this->getUser()?->profile?->$field ?? '';
+        return $this->getUser()?->profile?->{$field} ?? '';
     }
 
 }

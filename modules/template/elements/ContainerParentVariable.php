@@ -28,12 +28,12 @@ class ContainerParentVariable implements \Stringable
 
     public function __isset(string $name): bool
     {
-        return isset($this->$name) || isset($this->parentElements[$name]);
+        return isset($this->{$name}) || isset($this->parentElements[$name]);
     }
 
     public function __get($name)
     {
-        return $this->$name ?? $this->parentElements[$name] ?? null;
+        return $this->{$name} ?? $this->parentElements[$name] ?? null;
     }
 
     public function __toString(): string

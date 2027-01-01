@@ -212,7 +212,7 @@ class TemplateImportService extends BaseImportService
                 || !$elementContent->hasAttribute($name)) {
                 continue;
             }
-            $elementContent->$name = $value;
+            $elementContent->{$name} = $value;
         }
 
         $elementContent = $this->saveRecord($elementContent);

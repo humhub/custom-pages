@@ -202,7 +202,7 @@ class TemplateInstanceImportService extends BaseImportService
 
         foreach ($data as $attrName => $attrValue) {
             if ($content->hasDynamicAttribute($attrName)) {
-                $content->$attrName = $attrValue;
+                $content->{$attrName} = $attrValue;
             }
         }
         $content = $this->saveRecord($content);

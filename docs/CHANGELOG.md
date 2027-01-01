@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.12.25 (Unreleased)
---------------------
+1.12.25 (January 1, 2027)
+-------------------------
 - Enh: Automated code refactoring for HumHub 1.18.1 using Rector
 - Fix: Space admins could edit Template pages outside their Space (GHSA-9mmm-qhjq-p5v4)
 - Fix: Space pages with the visibility "Custom" were accessible without access to the Space (GHSA-9mmm-qhjq-p5v4)

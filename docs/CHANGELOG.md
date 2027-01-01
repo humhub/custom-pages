@@ -1,6 +1,11 @@
 Changelog
 =========
 
+1.13.10 (Unreleased)
+--------------------
+- Fix: Space admins could edit Template pages outside their Space (GHSA-9mmm-qhjq-p5v4)
+- Fix: Space pages with the visibility "Custom" were accessible without access to the Space (GHSA-9mmm-qhjq-p5v4)
+
 1.13.9 (December 17, 2026)
 --------------------------
 - Fix: The Activities template element lists only activities the current user may see
